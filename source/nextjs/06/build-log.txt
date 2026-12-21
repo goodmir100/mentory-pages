@@ -1,0 +1,33 @@
+﻿
+> 01@0.1.0 build
+> next build
+
+тЦ▓ Next.js 16.5.3 (Turbopack)
+- Environments: .env.local
+тЬУ Running next.config.ts took 39ms
+
+  Creating an optimized production build ...
+тЬУ Compiled successfully in 1893ms
+  Running TypeScript ...
+  Finished TypeScript in 5.5s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/7) ...
+  Generating static pages using 9 workers (1/7) 
+  Generating static pages using 9 workers (3/7) 
+  Generating static pages using 9 workers (5/7) 
+тЬУ Generating static pages using 9 workers (7/7) in 878ms
+  Finalizing page optimization ...
+
+Route (app)
+тФМ тЧЛ /
+тФЬ тЧЛ /_not-found
+тФЬ тЧЛ /about
+тФЬ ╞Т /catalog
+тФЬ ╞Т /catalog/[id]
+тФФ ╞Т /courses
+
+
+тЧЛ  (Static)   prerendered as static content
+╞Т  (Dynamic)  server-rendered on demand
+
+exit=0
