@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Next 06 — серверная загрузка</title>
+        <style>
+            body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a293a; background: #f4f6f8; }
+            nav { background: #294468; padding: 1rem; } nav a { color: white; }
+            main { max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+            .note { background: #deecf8; padding: 1rem; } button { background: #294468; color: white; border: 0; border-radius: .25rem; padding: .6rem 1rem; font: inherit; cursor: pointer; }
+            </style>
+            </head>
+            <body>
+            <nav><a href="../../">Все задания</a></nav>
+            <main>
+            <h1>Next 06 — серверная загрузка курсов</h1>
+            <p class="note">Это статическая иллюстрация состояний, не работающий сервер Next.js и не запрос к API. Полное решение и стенд запускаются локально.</p>
+            <p><a href="https://github.com/goodmir100/mentory-pages/tree/main/source/nextjs/06">Исходники и инструкция запуска</a></p>
+            <section id="list">
+            <h2>Каталог курсов</h2>
+            <ul><li>React-интерфейсы — frontend</li><li>Типизация данных — frontend</li><li>Серверный rendering — fullstack</li><li>Проверка поведения UI — quality</li></ul>
+            <button id="fail" type="button">Имитировать недоступность API</button>
+            </section>
+            <section id="error" hidden>
+            <h2>Не удалось загрузить курсы</h2>
+            <p>Проверьте, что локальный API-стенд запущен, и повторите попытку.</p>
+            <button id="retry" type="button">Повторить</button>
+            </section>
+            </main>
+            <script>
+            const list = document.getElementById("list"), error = document.getElementById("error");
+            document.getElementById("fail").onclick = () => { list.hidden = true; error.hidden = false; };
+            document.getElementById("retry").onclick = () => { error.hidden = true; list.hidden = false; };
+            </script>
+            </body>
+            </html>

@@ -1,0 +1,9 @@
+body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; background: #f8fafc; }
+header { background: #1e3a5f; padding: 1rem 2rem; }
+nav { display: flex; gap: 1.5rem; }
+header nav a { color: white; }
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1.5rem; }
+li { margin: 0.75rem 0; }
+button { color: #fff; background: #1e3a5f; border: 0; border-radius: 4px; padding: 0.5rem 0.8rem; cursor: pointer; }
+button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+main nav a[aria-current="page"] { color: #1e3a5f; font-weight: 700; }
