@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next 03 — демо</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f2f5f9;
+        color: #17243a;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      nav {
+        background: #294468;
+        padding: 1rem;
+      }
+      nav a {
+        color: white;
+        margin-right: 1rem;
+      }
+      main {
+        max-width: 760px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      li {
+        margin: 0.4rem 0;
+      }
+      a {
+        color: #174e9d;
+      }
+      .note {
+        background: #e4ecf8;
+        padding: 1rem;
+      }
+      button {
+        font: inherit;
+      }
+      #view p a { margin-right: 1rem; }
+      #view a[aria-current="page"] { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./">Каталог</a><a href="?page=about">О проекте</a
+      ><a href="../../">Все задания</a>
+    </nav>
+    <main>
+      <p class="note">
+        Next 03: статическая демонстрация состояний в браузере. GitHub Pages не
+        выполняет сервер Next.js; оригинальный серверный маршрут и границы
+        ошибок — в
+        <a
+          href="https://github.com/goodmir100/mentory-pages/tree/main/source/nextjs/03"
+          >исходниках</a
+        >.
+      </p>
+      <div id="view" aria-live="polite"></div>
+    </main>
+    <script>
+      const view = document.getElementById("view");
+      const params = new URLSearchParams(location.search);
+      const id = params.get("id");
+      const h = (tag, value) =>
+        Object.assign(document.createElement(tag), { textContent: value });
+      const link = (label, href) => Object.assign(h("a", label), { href });
+      const show = async () => {
+        if (params.get("page") === "about") {
+          view.append(
+            h("h1", "О проекте"),
+            h("p", "Демонстрация каталога курсов."),
+          );
+          return;
+        }
+        view.append(h("h1", "Каталог курсов"));
+        const content = h("div", "Загрузка курса...");
+        view.append(content);
+        try {
+          const res = await fetch("../../source/nextjs/03/courses.json");
+          if (!res.ok) throw new Error("Данные недоступны");
+          const courses = await res.json();
+          if (!id) {
+            const category = params.get("category");
+            const filters = h("p", "");
+            const categories = ["", ...new Set(courses.map((c) => c.category))];
+            categories.forEach((value) => {
+              const q = new URLSearchParams(params);
+              value ? q.set("category", value) : q.delete("category");
+              const a = link(value || "Все категории", q.size ? "?" + q : "./");
+              if (value === (category || ""))
+                a.setAttribute("aria-current", "page");
+              filters.append(a, "  ");
+            });
+            const ul = h("ul", "");
+            courses
+              .filter((c) => !category || c.category === category)
+              .forEach((c) => {
+                const li = h("li", "");
+                const url = "?id=" + encodeURIComponent(c.id);
+                li.append(
+                  link(c.title, url),
+                  document.createTextNode(
+                    " — " + c.category + ", мест: " + c.seats + " ",
+                  ),
+                  link("Проверить ошибку", url + "&error=1"),
+                );
+                ul.append(li);
+              });
+            content.replaceChildren(
+              filters,
+              h("p", "Выберите курс."),
+              ul,
+              link("Проверить неизвестный id", "?id=unknown"),
+            );
+            return;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          if (params.has("error")) {
+            content.replaceChildren(
+              h("h2", "Не удалось загрузить курс"),
+              h("p", "Отключите искусственную ошибку и повторите попытку."),
+              link("Повторить", "?id=" + encodeURIComponent(id)),
+            );
+            return;
+          }
+          const c = courses.find((item) => item.id === id);
+          if (!c) {
+            content.replaceChildren(
+              h("h2", "Курс не найден"),
+              link("Назад к каталогу", "./"),
+            );
+            return;
+          }
+          content.replaceChildren(
+            h("h2", c.title),
+            h("p", "Категория: " + c.category),
+            h("p", "Мест: " + c.seats),
+            h("p", "Версия: " + c.version),
+            link("Назад к каталогу", "./"),
+          );
+        } catch {
+          content.textContent = "Не удалось загрузить данные для демонстрации.";
+        }
+      };
+      show();
+    </script>
+  </body>
+</html>
