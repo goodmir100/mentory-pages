@@ -1,0 +1,6 @@
+body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; background: #f8fafc; }
+header { background: #1e3a5f; padding: 1rem 2rem; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: white; }
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1.5rem; }
+li { margin: 0.75rem 0; }

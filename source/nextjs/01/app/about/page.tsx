@@ -1,0 +1,1 @@
+export default function AboutPage() { return <><h1>О проекте</h1><p>Каталог учебных курсов.</p></>; }
