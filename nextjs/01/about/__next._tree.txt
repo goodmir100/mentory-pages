@@ -1,0 +1,4 @@
+:HL["/mentory-pages/nextjs/01/_next/static/chunks/44s-sbl2sr2-z.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
+0:{"b":"i9EtDi8L_F5fF7It0wUGP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
